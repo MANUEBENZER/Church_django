@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Church System{% endblock %}</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/modern-css-reset/dist/reset.min.css">
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; padding: 1rem;}
+    nav { margin-bottom: 1rem; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .card { padding: 1rem; border: 1px solid #ddd; border-radius: 6px; background: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      {% if user.is_authenticated %}
+        Hello, {{ user.get_username }} |
+        <a href="{% url 'logout' %}">Log out</a>
+        {% if user.profile.role == 'admin' %} | <a href="{% url 'church:admin_dashboard' %}">Admin</a>{% endif %}
+        {% if user.profile.role == 'pastor' %} | <a href="{% url 'church:pastor_dashboard' %}">Pastor</a>{% endif %}
+        {% if user.profile.role == 'secretary' %} | <a href="{% url 'church:secretary_dashboard' %}">Secretary</a>{% endif %}
+        {% if user.profile.role == 'member' %} | <a href="{% url 'church:member_dashboard' %}">Member</a>{% endif %}
+      {% else %}
+        <a href="{% url 'login' %}">Log in</a>
+      {% endif %}
+    </nav>
+
+    <main class="card">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

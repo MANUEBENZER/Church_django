@@ -1,0 +1,9 @@
+{% extends "church/base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<p>Welcome to the admin dashboard. Put admin widgets here (manage members, reports, settings).</p>
+<ul>
+  <li><a href="{% url 'admin:index' %}">Django Admin</a></li>
+</ul>
+{% endblock %}
